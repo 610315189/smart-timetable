@@ -1,0 +1,123 @@
+.filter {
+  padding: 12rpx 28rpx 24rpx;
+}
+
+.pick-row {
+  display: flex;
+  align-items: center;
+  min-height: 96rpx;
+  border-bottom: 2rpx solid #f5f7fb;
+}
+
+.pick-row:last-of-type {
+  border-bottom: none;
+}
+
+.pick-label {
+  width: 120rpx;
+  font-size: 28rpx;
+  color: #63708a;
+  flex-shrink: 0;
+}
+
+.pick-value {
+  flex: 1;
+  text-align: right;
+  font-size: 28rpx;
+  color: #1f2733;
+  padding-right: 10rpx;
+}
+
+.range-hint {
+  margin-top: 18rpx;
+  padding: 16rpx 20rpx;
+  background: #f3f7ff;
+  color: #3b6ef6;
+  border-radius: 14rpx;
+  font-size: 24rpx;
+}
+
+.result .card-title {
+  margin-bottom: 16rpx;
+}
+
+.room-groups {
+  padding-top: 4rpx;
+}
+
+.room-group {
+  margin-bottom: 22rpx;
+}
+
+.room-group:last-child {
+  margin-bottom: 0;
+}
+
+.room-building {
+  font-size: 24rpx;
+  color: #8a94a6;
+  margin-bottom: 12rpx;
+}
+
+.room-chips {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.room-chip {
+  padding: 12rpx 20rpx;
+  border-radius: 14rpx;
+  font-size: 25rpx;
+  margin: 0 14rpx 14rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.35;
+}
+
+.room-chip.is-free {
+  background: #e6f7f1;
+  color: #0f9d76;
+  font-weight: 500;
+}
+
+.room-chip.is-busy {
+  background: #f4f6fb;
+  color: #8a94a6;
+}
+
+.room-chip.is-plain {
+  background: #f4f6fb;
+  color: #63708a;
+}
+
+.room-chip-sub {
+  font-size: 19rpx;
+  color: #a8b1c1;
+  margin-top: 2rpx;
+}
+
+.link {
+  color: #3b6ef6;
+  font-size: 25rpx;
+  font-weight: 400;
+}
+
+.sync-btn {
+  margin-top: 24rpx;
+}
+
+.grid-tip {
+  text-align: center;
+  font-size: 22rpx;
+  color: #a8b1c1;
+  margin-top: 16rpx;
+}
+
+.foot-hint {
+  text-align: center;
+  font-size: 22rpx;
+  color: #a8b1c1;
+  line-height: 1.7;
+  padding: 8rpx 20rpx 20rpx;
+}

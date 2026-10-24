@@ -1,0 +1,37 @@
+.field picker {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.time-preview {
+  margin-top: 20rpx;
+  padding: 16rpx 20rpx;
+  background: #f3f7ff;
+  color: #3b6ef6;
+  border-radius: 14rpx;
+  font-size: 24rpx;
+}
+
+.color-row {
+  display: flex;
+  flex-wrap: wrap;
+  padding-top: 24rpx;
+}
+
+.color-dot {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin: 0 20rpx 20rpx 0;
+  box-sizing: border-box;
+}
+
+.color-dot.is-on {
+  border: 6rpx solid #ffffff;
+  box-shadow: 0 0 0 4rpx #3b6ef6;
+}
+
+.actions {
+  padding: 8rpx 0 40rpx;
+}

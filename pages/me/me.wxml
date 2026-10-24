@@ -1,0 +1,130 @@
+<view class="page">
+  <view class="card profile">
+    <view class="avatar">{{nickname ? nickname[0] : '课'}}</view>
+    <view class="grow">
+      <input
+        class="nickname-input"
+        placeholder="点这里设置昵称"
+        placeholder-class="placeholder"
+        value="{{nickname}}"
+        bindinput="onNicknameInput"
+        bindblur="onNicknameBlur"
+        maxlength="12"
+      />
+      <view class="account">{{accountText}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">上课提醒</view>
+
+    <view class="field">
+      <text class="field-label">提前提醒</text>
+      <picker mode="selector" range="{{remindOptions}}" value="{{remindIndex}}" bindchange="onRemindChange">
+        <view class="field-value">{{remindOptions[remindIndex]}} ›</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="field-label grow">到点震动</text>
+      <switch checked="{{vibrate}}" color="#3b6ef6" bindchange="onVibrateChange" />
+    </view>
+
+    <view class="field">
+      <text class="field-label grow">到点提示音</text>
+      <switch checked="{{sound}}" color="#3b6ef6" bindchange="onSoundChange" />
+    </view>
+
+    <view class="btn btn-ghost sync-btn" bindtap="onSyncCalendar">
+      {{syncing ? '正在同步…' : '把本周课程同步到手机日历'}}
+    </view>
+    <view class="hint">同步后由手机系统日历负责提醒，即使不打开小程序也能收到通知</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">学期与作息</view>
+
+    <view class="field">
+      <text class="field-label">开学日期</text>
+      <picker mode="date" value="{{semesterStart}}" bindchange="onSemesterChange">
+        <view class="field-value">{{semesterStart || '未设置'}} ›</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="field-label">学期周数</text>
+      <picker mode="selector" range="{{weekOptions}}" value="{{weekIndex}}" bindchange="onWeekChange">
+        <view class="field-value">{{weekOptions[weekIndex]}} ›</view>
+      </picker>
+    </view>
+
+    <view wx:if="{{semesterStart}}" class="hint">设置开学日期后，课表会按周次自动过滤单双周课程</view>
+
+    <view class="row-between section-toggle" bindtap="toggleSections">
+      <text>节次作息时间</text>
+      <text class="link">{{showSections ? '收起' : '展开编辑'}}</text>
+    </view>
+
+    <view wx:if="{{showSections}}" class="section-editor">
+      <view wx:for="{{sections}}" wx:key="index" class="sec-row">
+        <text class="sec-index">第{{item.index}}节</text>
+        <input
+          class="sec-input"
+          value="{{item.start}}"
+          data-index="{{item.index}}"
+          data-field="start"
+          placeholder="08:00"
+          placeholder-class="placeholder"
+          bindinput="onSectionInput"
+        />
+        <text class="sec-dash">-</text>
+        <input
+          class="sec-input"
+          value="{{item.end}}"
+          data-index="{{item.index}}"
+          data-field="end"
+          placeholder="08:45"
+          placeholder-class="placeholder"
+          bindinput="onSectionInput"
+        />
+      </view>
+      <view class="btn btn-ghost sync-btn" bindtap="onSaveSections">保存作息时间</view>
+      <view class="btn btn-ghost" bindtap="onResetSections">恢复默认作息</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">我的数据</view>
+    <view class="stat-row">
+      <view class="stat-item">
+        <view class="stat-value">{{courseCount}}</view>
+        <view class="stat-label">课程</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{classroomCount}}</view>
+        <view class="stat-label">教室</view>
+      </view>
+    </view>
+    <view class="btn btn-ghost sync-btn" bindtap="goImport">导入课表</view>
+    <view class="btn btn-ghost" bindtap="goTimetable">查看课表</view>
+    <view wx:if="{{courseCount > 0}}" class="btn btn-danger" bindtap="onClearCourses">清空课表</view>
+  </view>
+
+  <view wx:if="{{records.length}}" class="card">
+    <view class="card-title">导入记录</view>
+    <view wx:for="{{records}}" wx:key="id" class="rec-row">
+      <view class="grow">
+        <view class="rec-name ellipsis">{{item.fileName}}</view>
+        <view class="rec-meta">{{item.createdAt}} · {{item.fileType}}</view>
+      </view>
+      <view class="rec-count">+{{item.courseCount}}</view>
+    </view>
+  </view>
+
+  <view class="card card-flat">
+    <view class="card-title">关于</view>
+    <view class="hint no-margin">智能课表 · 上课提醒、空教室查询与课表智能导入。课表数据保存在你自己的账号下，其他人无法查看。</view>
+  </view>
+
+  <view class="btn btn-ghost signout" bindtap="onSignOut">退出登录</view>
+</view>

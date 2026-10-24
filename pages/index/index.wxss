@@ -1,0 +1,262 @@
+.hero {
+  background: linear-gradient(140deg, #4b7bf7 0%, #3b6ef6 55%, #2f5bd0 100%);
+  border-radius: 28rpx;
+  padding: 32rpx;
+  color: #ffffff;
+  box-shadow: 0 14rpx 40rpx rgba(59, 110, 246, 0.25);
+  margin-bottom: 24rpx;
+}
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 26rpx;
+}
+
+.hero-date {
+  font-size: 24rpx;
+  opacity: 0.85;
+}
+
+.hero-greet {
+  font-size: 40rpx;
+  font-weight: 600;
+  margin-top: 8rpx;
+}
+
+.hero-badge {
+  flex-shrink: 0;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 23rpx;
+}
+
+.hero-panel {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 22rpx;
+  padding: 26rpx;
+}
+
+.hero-panel.is-urgent {
+  background: rgba(255, 236, 204, 0.28);
+  box-shadow: inset 0 0 0 2rpx rgba(255, 224, 178, 0.7);
+}
+
+.panel-label {
+  font-size: 23rpx;
+  opacity: 0.85;
+  margin-bottom: 12rpx;
+}
+
+.panel-name {
+  font-size: 38rpx;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.panel-meta {
+  font-size: 25rpx;
+  opacity: 0.88;
+  margin-top: 10rpx;
+}
+
+.countdown {
+  display: flex;
+  align-items: baseline;
+  margin-top: 20rpx;
+}
+
+.countdown-pre {
+  font-size: 24rpx;
+  opacity: 0.85;
+  margin-right: 12rpx;
+}
+
+.countdown-value {
+  font-size: 40rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.live-row {
+  display: flex;
+  align-items: center;
+  font-size: 23rpx;
+  margin-bottom: 14rpx;
+}
+
+.pulse {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #7ef0c0;
+  margin-right: 12rpx;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.live-label {
+  opacity: 0.9;
+}
+
+.live-remain {
+  margin-left: auto;
+  opacity: 0.95;
+}
+
+.progress {
+  height: 10rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.28);
+  margin-top: 22rpx;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 999rpx;
+  background: #ffffff;
+  transition: width 0.4s linear;
+}
+
+.hero-blank .blank-title {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.hero-blank .blank-sub {
+  font-size: 24rpx;
+  opacity: 0.85;
+  margin-top: 12rpx;
+}
+
+.quick {
+  display: flex;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 28rpx 12rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 6rpx 24rpx rgba(31, 39, 51, 0.06);
+}
+
+.quick-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quick-icon {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-bottom: 14rpx;
+}
+
+.icon-blue {
+  background: #eaf0ff;
+  color: #3b6ef6;
+}
+
+.icon-green {
+  background: #e6f7f1;
+  color: #0f9d76;
+}
+
+.icon-orange {
+  background: #fff3e3;
+  color: #d97706;
+}
+
+.quick-text {
+  font-size: 25rpx;
+  color: #63708a;
+}
+
+.timeline {
+  position: relative;
+}
+
+.tl-item {
+  display: flex;
+  align-items: stretch;
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid #f5f7fb;
+}
+
+.tl-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.tl-item.is-finished {
+  opacity: 0.48;
+}
+
+.tl-time {
+  width: 150rpx;
+  flex-shrink: 0;
+}
+
+.tl-start {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #1f2733;
+}
+
+.tl-section {
+  font-size: 22rpx;
+  color: #9aa4b6;
+  margin-top: 6rpx;
+}
+
+.tl-bar {
+  width: 8rpx;
+  border-radius: 999rpx;
+  margin: 4rpx 22rpx 4rpx 0;
+  flex-shrink: 0;
+}
+
+.tl-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.tl-name {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #1f2733;
+}
+
+.tl-tag {
+  margin-left: 14rpx;
+  flex-shrink: 0;
+}
+
+.tl-meta {
+  font-size: 24rpx;
+  color: #8a94a6;
+  margin-top: 8rpx;
+}
+
+.foot-hint {
+  text-align: center;
+  font-size: 22rpx;
+  color: #a8b1c1;
+  line-height: 1.7;
+  padding: 8rpx 20rpx 20rpx;
+}

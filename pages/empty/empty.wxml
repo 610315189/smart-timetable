@@ -1,0 +1,119 @@
+<view class="page">
+  <view class="card filter">
+    <view class="pick-row">
+      <text class="pick-label">星期</text>
+      <picker mode="selector" range="{{weekdayRange}}" value="{{weekdayIndex}}" bindchange="onWeekdayChange">
+        <view class="pick-value">{{weekdayRange[weekdayIndex]}}</view>
+      </picker>
+    </view>
+    <view class="pick-row">
+      <text class="pick-label">开始</text>
+      <picker mode="selector" range="{{sectionRange}}" value="{{startIndex}}" bindchange="onStartChange">
+        <view class="pick-value">{{sectionRange[startIndex]}}</view>
+      </picker>
+    </view>
+    <view class="pick-row">
+      <text class="pick-label">结束</text>
+      <picker mode="selector" range="{{sectionRange}}" value="{{endIndex}}" bindchange="onEndChange">
+        <view class="pick-value">{{sectionRange[endIndex]}}</view>
+      </picker>
+    </view>
+    <view class="range-hint">{{weekText}} · 查询 {{rangeText}} 的空教室</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="card empty">正在加载…</view>
+
+  <block wx:else>
+    <view wx:if="{{!hasClassrooms}}" class="card empty">
+      <view class="empty-title">还没有教室清单</view>
+      <view>先导入课表，然后点下方「从课表同步教室」，或手动添加教室</view>
+      <view class="btn btn-ghost sync-btn" bindtap="onSyncFromCourses">从课表同步教室</view>
+      <view class="btn btn-ghost" bindtap="goImport">去导入课表</view>
+    </view>
+
+    <block wx:else>
+      <view class="card result">
+        <view class="card-title">
+          <text>空闲教室</text>
+          <text class="muted tiny">共 {{totalRooms}} 间教室，{{freeCount}} 间空闲</text>
+        </view>
+
+        <view wx:if="{{freeCount === 0}}" class="empty">
+          <view class="empty-title">这个时间段没有空闲教室</view>
+          <view>换一个时间段试试</view>
+        </view>
+
+        <view wx:else class="room-groups">
+          <view wx:for="{{freeGroups}}" wx:key="building" class="room-group">
+            <view class="room-building">{{item.building}}</view>
+            <view class="room-chips">
+              <view wx:for="{{item.rooms}}" wx:for-item="r" wx:key="id" class="room-chip is-free">{{r.room}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="card-title" bindtap="toggleBusy">
+          <text>有课教室（{{busyCount}}）</text>
+          <text class="muted tiny">{{showBusy ? '收起' : '展开'}}</text>
+        </view>
+        <view wx:if="{{showBusy}}">
+          <view wx:if="{{busyCount === 0}}" class="empty">该时间段没有已登记的占用</view>
+          <view wx:else class="room-groups">
+            <view wx:for="{{busyGroups}}" wx:key="building" class="room-group">
+              <view class="room-building">{{item.building}}</view>
+              <view class="room-chips">
+                <view wx:for="{{item.rooms}}" wx:for-item="r" wx:key="id" class="room-chip is-busy">
+                  <text>{{r.room}}</text>
+                  <text class="room-chip-sub">{{r.courseText}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="card-title">
+          <text>教室清单</text>
+          <text class="link" bindtap="onAddClassroom">添加教室</text>
+        </view>
+        <view class="room-groups">
+          <view wx:for="{{freeGroups}}" wx:key="building" class="room-group">
+            <view class="room-building">{{item.building}}</view>
+            <view class="room-chips">
+              <view
+                wx:for="{{item.rooms}}"
+                wx:for-item="r"
+                wx:key="id"
+                class="room-chip is-plain"
+                data-id="{{r.id}}"
+                data-room="{{r.room}}"
+                bindtap="onDeleteClassroom"
+              >{{r.room}}</view>
+            </view>
+          </view>
+          <view wx:for="{{busyGroups}}" wx:key="building" class="room-group">
+            <view class="room-building">{{item.building}}</view>
+            <view class="room-chips">
+              <view
+                wx:for="{{item.rooms}}"
+                wx:for-item="r"
+                wx:key="id"
+                class="room-chip is-plain"
+                data-id="{{r.id}}"
+                data-room="{{r.room}}"
+                bindtap="onDeleteClassroom"
+              >{{r.room}}</view>
+            </view>
+          </view>
+        </view>
+        <view class="grid-tip">点教室名可从清单中移除</view>
+        <view class="btn btn-ghost sync-btn" bindtap="onSyncFromCourses">从课表同步教室</view>
+      </view>
+
+      <view class="foot-hint">空闲判断依据是你自己课表里已登记的教室占用情况，可手动补充常有课的教室</view>
+    </block>
+  </block>
+</view>

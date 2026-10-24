@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/timetable/timetable",
+    "pages/empty/empty",
+    "pages/me/me",
+    "pages/login/login",
+    "pages/course-edit/course-edit"
+  ],
+  "subPackages": [
+    {
+      "root": "packageImport",
+      "name": "import",
+      "pages": [
+        "pages/import/import"
+      ]
+    }
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "backgroundColor": "#f4f6fb",
+    "navigationBarBackgroundColor": "#3b6ef6",
+    "navigationBarTitleText": "智能课表",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#8a94a6",
+    "selectedColor": "#3b6ef6",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "今日"
+      },
+      {
+        "pagePath": "pages/timetable/timetable",
+        "text": "课表"
+      },
+      {
+        "pagePath": "pages/empty/empty",
+        "text": "空教室"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

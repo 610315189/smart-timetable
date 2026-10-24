@@ -1,0 +1,134 @@
+<view class="page">
+  <!-- 选择来源 -->
+  <block wx:if="{{stage === 'idle'}}">
+    <view class="notice notice-info">
+      支持课表截图、Excel（.xlsx / .xls）、CSV、TXT，也可以直接粘贴课表文字，自动识别成课程
+    </view>
+
+    <view wx:if="{{error}}" class="error-box">{{error}}</view>
+
+    <view class="card">
+      <view class="card-title">选择课表来源</view>
+
+      <view class="src-item" bindtap="onChooseImage">
+        <view class="src-icon icon-blue">图</view>
+        <view class="grow">
+          <view class="src-name">课表截图 / 照片</view>
+          <view class="src-desc">从相册选择或直接拍一张课表照片</view>
+        </view>
+        <view class="src-arrow">›</view>
+      </view>
+
+      <view class="src-item" bindtap="onChooseFile">
+        <view class="src-icon icon-green">表</view>
+        <view class="grow">
+          <view class="src-name">Excel / CSV / TXT 文件</view>
+          <view class="src-desc">从微信聊天记录里选择课表文件</view>
+        </view>
+        <view class="src-arrow">›</view>
+      </view>
+
+      <view class="src-item" bindtap="onTogglePaste">
+        <view class="src-icon icon-orange">文</view>
+        <view class="grow">
+          <view class="src-name">粘贴课表文字</view>
+          <view class="src-desc">从教务系统复制课表，直接贴进来</view>
+        </view>
+        <view class="src-arrow">{{showPaste ? '⌄' : '›'}}</view>
+      </view>
+
+      <view wx:if="{{showPaste}}" class="paste-box">
+        <textarea
+          class="paste-area"
+          placeholder="把课表内容粘贴到这里，例如：高等数学 周一 1-2节 教三楼201 张三 1-16周"
+          placeholder-class="placeholder"
+          maxlength="20000"
+          value="{{pasteText}}"
+          bindinput="onPasteInput"
+        ></textarea>
+        <view class="btn btn-primary" bindtap="onRunPaste">开始识别</view>
+      </view>
+    </view>
+
+    <view class="card card-flat">
+      <view class="card-title">识别说明</view>
+      <view class="tips">
+        <view class="tip-line">1. 截图识别需要模型支持图片，识别结果会先给你确认再写入。</view>
+        <view class="tip-line">2. Excel 文件请保证第一个工作表就是课表，合并单元格也能识别。</view>
+        <view class="tip-line">3. 识别出的课程可以逐条勾选，重复的会自动取消勾选。</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 识别中 -->
+  <block wx:elif="{{stage === 'parsing'}}">
+    <view class="card parsing">
+      <view class="spinner"></view>
+      <view class="parsing-title">正在识别课表</view>
+      <view class="parsing-text">{{progressText}}</view>
+      <view class="parsing-hint">识别通常需要十几秒，请不要退出小程序</view>
+    </view>
+  </block>
+
+  <!-- 预览确认 -->
+  <block wx:else>
+    <view class="card">
+      <view class="card-title">
+        <text>识别结果</text>
+        <text class="muted tiny">{{selectedCount}} / {{preview.length}} 条将导入</text>
+      </view>
+      <view class="src-label">来源：{{sourceLabel}}</view>
+
+      <view wx:if="{{meta}}" class="meta-box">
+        <view class="meta-head" bindtap="onToggleMeta">
+          <text>识别到的课表信息</text>
+          <text class="tiny">{{saveMeta ? '将一并保存' : '不保存'}}</text>
+        </view>
+        <view wx:if="{{meta.hasSections}}" class="meta-line">作息：{{meta.sectionsText}}</view>
+        <view wx:if="{{meta.hasSemester}}" class="meta-line">开学日期：{{meta.semesterStart}}</view>
+        <view wx:if="{{meta.hasTerm}}" class="meta-line">识别到 {{meta.termText}}，建议到「我的」填上开学日期，才能按周提醒、不误课</view>
+        <view wx:if="{{meta.totalWeeks}}" class="meta-line">学期周数：{{meta.totalWeeks}} 周</view>
+      </view>
+
+      <view class="row-between select-all">
+        <text class="link" bindtap="onToggleAll">{{allSelected ? '全不选' : '全选'}}</text>
+        <text class="muted tiny">点条目可切换是否导入</text>
+      </view>
+
+      <view
+        wx:for="{{preview}}"
+        wx:key="key"
+        class="pv-item {{item.selected ? 'is-on' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onToggleRow"
+      >
+        <view class="check {{item.selected ? 'is-checked' : ''}}">{{item.selected ? '✓' : ''}}</view>
+        <view class="grow">
+          <view class="pv-name">
+            <text class="ellipsis">{{item.name}}</text>
+            <text wx:if="{{item.duplicate}}" class="tag tag-warn pv-tag">可能重复</text>
+          </view>
+          <view class="pv-meta">{{item.weekdayText}} {{item.sectionText}} · {{item.timeText}} · {{item.weekText}}</view>
+          <view class="pv-meta">{{item.location || '教室待补充'}}<text wx:if="{{item.teacher}}"> · {{item.teacher}}</text></view>
+        </view>
+        <view class="pv-del" catchtap="onRemoveRow" data-key="{{item.key}}">删</view>
+      </view>
+
+      <view class="row-between select-all">
+        <text>同时把课表里的教室加入教室清单</text>
+        <switch checked="{{syncRooms}}" bindchange="onToggleRooms" color="#3b6ef6" />
+      </view>
+    </view>
+
+    <view class="card card-flat">
+      <view class="tips">
+        <view class="tip-line">导入后可以在「课表」里点任意课程修改星期、节次、教室等信息。</view>
+      </view>
+    </view>
+
+    <view class="actions">
+      <view class="btn btn-ghost" bindtap="onReset">重新选择文件</view>
+      <view class="btn btn-primary" bindtap="onConfirm">确认导入 {{selectedCount}} 条</view>
+    </view>
+  </block>
+</view>

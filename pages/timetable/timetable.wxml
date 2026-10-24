@@ -1,0 +1,109 @@
+<view class="page">
+  <view class="week-bar">
+    <view class="week-nav" bindtap="onPrevWeek">‹</view>
+    <view class="week-center" bindtap="onThisWeek">
+      <view class="week-no">{{weekNoText}}</view>
+      <view class="week-range">{{weekRangeText}} · 点此回到本周</view>
+    </view>
+    <view class="week-nav" bindtap="onNextWeek">›</view>
+  </view>
+
+  <view class="toolbar">
+    <view class="seg">
+      <view class="seg-item {{mode === 'grid' ? 'is-on' : ''}}" data-mode="grid" bindtap="onSwitchMode">网格</view>
+      <view class="seg-item {{mode === 'list' ? 'is-on' : ''}}" data-mode="list" bindtap="onSwitchMode">列表</view>
+    </view>
+    <view class="tool-actions">
+      <view class="chip" bindtap="goImport">导入课表</view>
+      <view class="chip chip-primary" bindtap="goAddCourse">加课程</view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="card empty">正在加载课表…</view>
+
+  <view wx:elif="{{!hasCourses}}" class="card empty">
+    <view class="empty-title">还没有课程</view>
+    <view>点上方「导入课表」上传课表文件自动识别，或手动添加课程</view>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{mode === 'grid'}}" class="card grid-card">
+      <view class="grid-head">
+        <view class="head-axis"></view>
+        <view class="head-days">
+          <view wx:for="{{days}}" wx:key="index" class="head-day {{item.isToday ? 'is-today' : ''}}">
+            <view class="head-day-label">{{item.label}}</view>
+            <view class="head-day-date">{{item.dateText}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="grid-body">
+        <view class="axis">
+          <view wx:for="{{sections}}" wx:key="index" class="axis-cell">
+            <view class="axis-index">{{item.index}}</view>
+            <view class="axis-time">{{item.start}}</view>
+          </view>
+        </view>
+
+        <view class="grid-area" style="height:{{gridHeight}}rpx">
+          <view
+            wx:for="{{days}}"
+            wx:key="index"
+            class="grid-col {{item.isToday ? 'is-today' : ''}}"
+            style="left:{{item.left}}%;width:{{item.width}}%"
+          ></view>
+
+          <view
+            wx:for="{{sections}}"
+            wx:key="index"
+            class="grid-hline"
+            style="top:{{(index + 1) * 108}}rpx"
+          ></view>
+
+          <view
+            wx:for="{{blocks}}"
+            wx:key="id"
+            class="block"
+            style="left:{{item.left}}%;width:{{item.width}}%;top:{{item.top}}rpx;height:{{item.height}}rpx;background:{{item.color}}"
+            data-id="{{item.id}}"
+            bindtap="onTapBlock"
+          >
+            <view class="block-name">{{item.name}}</view>
+            <view wx:if="{{item.location}}" class="block-place">{{item.location}}</view>
+          </view>
+
+          <view wx:if="{{nowLineTop >= 0}}" class="now-line" style="top:{{nowLineTop}}rpx">
+            <view class="now-dot"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="grid-tip">点任意课程可查看或修改；左右切换周次</view>
+    </view>
+
+    <view wx:else class="list-mode">
+      <view wx:if="{{listGroups.length === 0}}" class="card empty">本周没有课程</view>
+      <view wx:for="{{listGroups}}" wx:key="key" class="card">
+        <view class="card-title">
+          <text>{{item.label}} {{item.dateText}}</text>
+          <text wx:if="{{item.isToday}}" class="tag tag-primary">今天</text>
+        </view>
+        <view
+          wx:for="{{item.courses}}"
+          wx:for-item="c"
+          wx:key="id"
+          class="list-item"
+          data-id="{{c.id}}"
+          bindtap="onTapBlock"
+        >
+          <view class="list-bar" style="background:{{c.color}}"></view>
+          <view class="grow">
+            <view class="list-name">{{c.name}}</view>
+            <view class="list-meta">{{c.timeText}} · {{c.sectionText}}<text wx:if="{{c.location}}"> · {{c.location}}</text></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

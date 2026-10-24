@@ -1,0 +1,73 @@
+<view class="login-page">
+  <view class="brand">
+    <view class="logo">课</view>
+    <view class="brand-title">智能课表</view>
+    <view class="brand-sub">准时上课 · 空教室随手查 · 课表智能导入</view>
+  </view>
+
+  <view class="card">
+    <button
+      class="btn btn-primary btn-block"
+      loading="{{wechatLoading}}"
+      disabled="{{wechatLoading}}"
+      bindtap="onWechatLogin"
+    >微信一键登录</button>
+    <view class="tip">登录后课表只保存在你自己的账号下，其他人看不到</view>
+  </view>
+
+  <view class="or">
+    <view class="or-line"></view>
+    <text class="or-text">或使用邮箱登录</text>
+    <view class="or-line"></view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <text class="field-label">邮箱</text>
+      <input
+        class="field-input"
+        type="text"
+        placeholder="you@example.com"
+        placeholder-class="placeholder"
+        value="{{email}}"
+        bindinput="onEmailInput"
+      />
+    </view>
+    <view class="field">
+      <text class="field-label">验证码</text>
+      <input
+        class="field-input"
+        type="number"
+        placeholder="邮箱收到的验证码"
+        placeholder-class="placeholder"
+        value="{{code}}"
+        bindinput="onCodeInput"
+      />
+      <view class="code-btn {{countdown > 0 || sending ? 'is-disabled' : ''}}" bindtap="onSendCode">
+        {{countdown > 0 ? countdown + 's' : (sending ? '发送中' : '获取验证码')}}
+      </view>
+    </view>
+    <view class="field">
+      <text class="field-label">密码</text>
+      <input
+        class="field-input"
+        password
+        placeholder="首次登录请设置，至少 6 位"
+        placeholder-class="placeholder"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+    </view>
+
+    <view wx:if="{{error}}" class="error-text">{{error}}</view>
+
+    <button
+      class="btn btn-primary btn-block submit"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      bindtap="onSubmit"
+    >登录 / 注册</button>
+  </view>
+
+  <view class="foot">继续即表示同意仅将邮箱用于账号登录与验证码发送</view>
+</view>

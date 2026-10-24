@@ -1,0 +1,265 @@
+.week-bar {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 22rpx;
+  padding: 18rpx 10rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 6rpx 24rpx rgba(31, 39, 51, 0.06);
+}
+
+.week-nav {
+  width: 72rpx;
+  text-align: center;
+  font-size: 44rpx;
+  color: #3b6ef6;
+  line-height: 1;
+}
+
+.week-center {
+  flex: 1;
+  text-align: center;
+}
+
+.week-no {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2733;
+}
+
+.week-range {
+  font-size: 22rpx;
+  color: #9aa4b6;
+  margin-top: 6rpx;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.seg {
+  display: flex;
+  background: #e9edf5;
+  border-radius: 16rpx;
+  padding: 4rpx;
+}
+
+.seg-item {
+  padding: 10rpx 28rpx;
+  font-size: 25rpx;
+  color: #63708a;
+  border-radius: 13rpx;
+}
+
+.seg-item.is-on {
+  background: #ffffff;
+  color: #3b6ef6;
+  font-weight: 600;
+}
+
+.tool-actions {
+  display: flex;
+}
+
+.chip {
+  padding: 12rpx 22rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  background: #ffffff;
+  color: #63708a;
+  margin-left: 14rpx;
+  box-shadow: 0 4rpx 14rpx rgba(31, 39, 51, 0.06);
+}
+
+.chip-primary {
+  background: #3b6ef6;
+  color: #ffffff;
+}
+
+/* --------------------------------- 网格视图 -------------------------------- */
+
+.grid-card {
+  padding: 20rpx 16rpx 24rpx;
+}
+
+.grid-head {
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 12rpx;
+  border-bottom: 2rpx solid #eef1f7;
+}
+
+.head-axis {
+  width: 60rpx;
+  flex-shrink: 0;
+}
+
+.head-days {
+  flex: 1;
+  display: flex;
+}
+
+.head-day {
+  flex: 1;
+  text-align: center;
+}
+
+.head-day-label {
+  font-size: 24rpx;
+  color: #63708a;
+}
+
+.head-day-date {
+  font-size: 20rpx;
+  color: #a8b1c1;
+  margin-top: 4rpx;
+}
+
+.head-day.is-today .head-day-label {
+  color: #3b6ef6;
+  font-weight: 600;
+}
+
+.head-day.is-today .head-day-date {
+  color: #3b6ef6;
+}
+
+.grid-body {
+  display: flex;
+  padding-top: 8rpx;
+}
+
+.axis {
+  width: 60rpx;
+  flex-shrink: 0;
+}
+
+.axis-cell {
+  height: 108rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.axis-index {
+  font-size: 22rpx;
+  color: #63708a;
+  font-weight: 600;
+}
+
+.axis-time {
+  font-size: 17rpx;
+  color: #b3bccb;
+  margin-top: 2rpx;
+}
+
+.grid-area {
+  position: relative;
+  flex: 1;
+  border-left: 2rpx solid #eef1f7;
+}
+
+.grid-col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-right: 2rpx solid #f4f6fb;
+}
+
+.grid-col.is-today {
+  background: #f3f7ff;
+}
+
+.grid-hline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: #f4f6fb;
+}
+
+.block {
+  position: absolute;
+  border-radius: 12rpx;
+  padding: 8rpx 6rpx;
+  overflow: hidden;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.block-name {
+  font-size: 20rpx;
+  line-height: 1.25;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.block-place {
+  font-size: 17rpx;
+  opacity: 0.9;
+  margin-top: 4rpx;
+  word-break: break-all;
+}
+
+.now-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3rpx;
+  background: #ff5b5b;
+  z-index: 5;
+}
+
+.now-dot {
+  position: absolute;
+  left: -8rpx;
+  top: -6rpx;
+  width: 15rpx;
+  height: 15rpx;
+  border-radius: 50%;
+  background: #ff5b5b;
+}
+
+.grid-tip {
+  text-align: center;
+  font-size: 22rpx;
+  color: #a8b1c1;
+  margin-top: 18rpx;
+}
+
+/* --------------------------------- 列表视图 -------------------------------- */
+
+.list-item {
+  display: flex;
+  align-items: stretch;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f5f7fb;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.list-bar {
+  width: 8rpx;
+  border-radius: 999rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.list-name {
+  font-size: 29rpx;
+  font-weight: 500;
+  color: #1f2733;
+}
+
+.list-meta {
+  font-size: 24rpx;
+  color: #8a94a6;
+  margin-top: 8rpx;
+}

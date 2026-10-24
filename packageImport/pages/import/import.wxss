@@ -1,0 +1,243 @@
+.src-item {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 0;
+  border-bottom: 2rpx solid #f5f7fb;
+}
+
+.src-item:last-child {
+  border-bottom: none;
+}
+
+.src-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.icon-blue {
+  background: #eaf0ff;
+  color: #3b6ef6;
+}
+
+.icon-green {
+  background: #e6f7f1;
+  color: #0f9d76;
+}
+
+.icon-orange {
+  background: #fff3e3;
+  color: #d97706;
+}
+
+.src-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #1f2733;
+}
+
+.src-desc {
+  font-size: 23rpx;
+  color: #8a94a6;
+  margin-top: 8rpx;
+}
+
+.src-arrow {
+  font-size: 36rpx;
+  color: #c3cbd9;
+  margin-left: 12rpx;
+}
+
+.paste-box {
+  margin-top: 24rpx;
+}
+
+.paste-area {
+  width: 100%;
+  height: 320rpx;
+  background: #f7f9fc;
+  border-radius: 18rpx;
+  padding: 22rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+}
+
+.error-box {
+  background: #fdecec;
+  color: #d64545;
+  border-radius: 16rpx;
+  padding: 22rpx 24rpx;
+  font-size: 25rpx;
+  line-height: 1.6;
+  margin-bottom: 24rpx;
+}
+
+.tips {
+  font-size: 24rpx;
+  color: #7b8798;
+  line-height: 1.9;
+}
+
+.tip-line {
+  margin-bottom: 6rpx;
+}
+
+/* --------------------------------- 识别中 --------------------------------- */
+
+.parsing {
+  text-align: center;
+  padding: 90rpx 40rpx;
+}
+
+.spinner {
+  width: 76rpx;
+  height: 76rpx;
+  margin: 0 auto 32rpx;
+  border-radius: 50%;
+  border: 6rpx solid #e6ebf5;
+  border-top-color: #3b6ef6;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.parsing-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f2733;
+}
+
+.parsing-text {
+  font-size: 25rpx;
+  color: #3b6ef6;
+  margin-top: 16rpx;
+  min-height: 40rpx;
+}
+
+.parsing-hint {
+  font-size: 22rpx;
+  color: #a8b1c1;
+  margin-top: 20rpx;
+}
+
+/* --------------------------------- 预览 ---------------------------------- */
+
+.src-label {
+  font-size: 23rpx;
+  color: #9aa4b6;
+  margin-bottom: 18rpx;
+}
+
+.meta-box {
+  background: #f3f7ff;
+  border-radius: 16rpx;
+  padding: 22rpx;
+  margin-bottom: 20rpx;
+}
+
+.meta-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 26rpx;
+  color: #2f5bd0;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+}
+
+.meta-line {
+  font-size: 23rpx;
+  color: #4c6fa8;
+  line-height: 1.8;
+}
+
+.select-all {
+  padding: 16rpx 0;
+  border-bottom: 2rpx solid #f5f7fb;
+}
+
+.link {
+  color: #3b6ef6;
+  font-size: 26rpx;
+}
+
+.pv-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid #f5f7fb;
+}
+
+.pv-item:last-child {
+  border-bottom: none;
+}
+
+.check {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 3rpx solid #d6dde9;
+  margin-right: 20rpx;
+  margin-top: 4rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #ffffff;
+}
+
+.check.is-checked {
+  background: #3b6ef6;
+  border-color: #3b6ef6;
+}
+
+.pv-name {
+  display: flex;
+  align-items: center;
+  font-size: 29rpx;
+  font-weight: 500;
+  color: #1f2733;
+}
+
+.pv-tag {
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+.pv-meta {
+  font-size: 23rpx;
+  color: #8a94a6;
+  margin-top: 8rpx;
+  line-height: 1.5;
+}
+
+.pv-del {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 16rpx;
+  background: #fdecec;
+  color: #ef4444;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+.actions {
+  padding: 8rpx 0 40rpx;
+}

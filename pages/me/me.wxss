@@ -1,0 +1,153 @@
+.profile {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 30rpx;
+  background: linear-gradient(135deg, #4b7bf7, #3b6ef6);
+  color: #ffffff;
+  font-size: 44rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 26rpx;
+  flex-shrink: 0;
+}
+
+.nickname-input {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1f2733;
+  height: 56rpx;
+}
+
+.account {
+  font-size: 23rpx;
+  color: #9aa4b6;
+  margin-top: 8rpx;
+}
+
+.field picker {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sync-btn {
+  margin-top: 26rpx;
+}
+
+.hint {
+  font-size: 22rpx;
+  color: #a8b1c1;
+  line-height: 1.7;
+  margin-top: 16rpx;
+}
+
+.no-margin {
+  margin-top: 0;
+}
+
+.section-toggle {
+  padding: 26rpx 0 6rpx;
+  font-size: 28rpx;
+  color: #1f2733;
+  border-top: 2rpx solid #f5f7fb;
+  margin-top: 20rpx;
+}
+
+.link {
+  color: #3b6ef6;
+  font-size: 26rpx;
+}
+
+.section-editor {
+  padding-top: 12rpx;
+}
+
+.sec-row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.sec-index {
+  width: 150rpx;
+  font-size: 25rpx;
+  color: #63708a;
+  flex-shrink: 0;
+}
+
+.sec-input {
+  flex: 1;
+  height: 68rpx;
+  background: #f7f9fc;
+  border-radius: 12rpx;
+  padding: 0 16rpx;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+.sec-dash {
+  padding: 0 14rpx;
+  color: #b3bccb;
+}
+
+.stat-row {
+  display: flex;
+  padding: 8rpx 0 4rpx;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 46rpx;
+  font-weight: 600;
+  color: #3b6ef6;
+}
+
+.stat-label {
+  font-size: 23rpx;
+  color: #8a94a6;
+  margin-top: 6rpx;
+}
+
+.rec-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f5f7fb;
+}
+
+.rec-row:last-child {
+  border-bottom: none;
+}
+
+.rec-name {
+  font-size: 27rpx;
+  color: #1f2733;
+}
+
+.rec-meta {
+  font-size: 22rpx;
+  color: #9aa4b6;
+  margin-top: 6rpx;
+}
+
+.rec-count {
+  font-size: 27rpx;
+  color: #0f9d76;
+  font-weight: 600;
+  margin-left: 16rpx;
+}
+
+.signout {
+  margin: 8rpx 0 40rpx;
+}

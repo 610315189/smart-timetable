@@ -1,0 +1,95 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-top">
+      <view class="grow">
+        <view class="hero-date">{{dateText}} · {{weekText}}</view>
+        <view class="hero-greet">{{greeting}}{{nickname ? '，' + nickname : ''}}</view>
+      </view>
+      <view class="hero-badge">今日 {{totalToday}} 节</view>
+    </view>
+
+    <view wx:if="{{current}}" class="hero-panel">
+      <view class="live-row">
+        <view class="pulse"></view>
+        <text class="live-label">正在上课</text>
+        <text class="live-remain">还剩 {{current.remainText}}</text>
+      </view>
+      <view class="panel-name">{{current.name}}</view>
+      <view class="panel-meta">{{current.timeText}} · {{current.location || '教室待补充'}}</view>
+      <view class="progress">
+        <view class="progress-bar" style="width:{{current.percent}}%"></view>
+      </view>
+    </view>
+
+    <view wx:elif="{{next}}" class="hero-panel {{next.urgent ? 'is-urgent' : ''}}">
+      <view class="panel-label">{{next.dayLabel}} {{next.dateText}} · {{next.sectionText}}</view>
+      <view class="panel-name">{{next.name}}</view>
+      <view class="panel-meta">{{next.timeText}} · {{next.location || '教室待补充'}}</view>
+      <view class="countdown">
+        <text class="countdown-pre">距上课还有</text>
+        <text class="countdown-value">{{next.countdownText}}</text>
+      </view>
+    </view>
+
+    <view wx:else class="hero-panel hero-blank">
+      <view class="blank-title">{{hasCourses ? '接下来没有课了' : '还没有课表'}}</view>
+      <view class="blank-sub">{{hasCourses ? '好好休息一下，或者去空教室自习' : '导入课表后会自动开启上课提醒'}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{semesterHint}}" class="notice">{{semesterHint}}</view>
+
+  <view class="quick">
+    <view class="quick-item" bindtap="goImport">
+      <view class="quick-icon icon-blue">导</view>
+      <view class="quick-text">导入课表</view>
+    </view>
+    <view class="quick-item" bindtap="goEmpty">
+      <view class="quick-icon icon-green">空</view>
+      <view class="quick-text">找空教室</view>
+    </view>
+    <view class="quick-item" bindtap="goAddCourse">
+      <view class="quick-icon icon-orange">加</view>
+      <view class="quick-text">加课程</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">
+      <text>今日课程</text>
+      <text class="muted tiny">本周共 {{totalWeek}} 节</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="empty">正在加载课表…</view>
+
+    <view wx:elif="{{todayCourses.length === 0}}" class="empty">
+      <view class="empty-title">今天没有课</view>
+      <view>可以在「课表」里查看整周安排</view>
+    </view>
+
+    <view wx:else class="timeline">
+      <view
+        wx:for="{{todayCourses}}"
+        wx:key="id"
+        class="tl-item {{item.finished ? 'is-finished' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onTapCourse"
+      >
+        <view class="tl-time">
+          <view class="tl-start">{{item.timeText}}</view>
+          <view class="tl-section">{{item.sectionText}}</view>
+        </view>
+        <view class="tl-bar" style="background:{{item.color}}"></view>
+        <view class="tl-body">
+          <view class="tl-name">
+            <text class="ellipsis">{{item.name}}</text>
+            <text wx:if="{{item.running}}" class="tag tag-primary tl-tag">正在上课</text>
+          </view>
+          <view class="tl-meta ellipsis">{{item.placeText}}<text wx:if="{{item.teacher}}"> · {{item.teacher}}</text></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot-hint">提醒在打开小程序时生效；也可以在「我的」里把课表同步到手机日历</view>
+</view>

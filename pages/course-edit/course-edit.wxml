@@ -1,0 +1,129 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="card empty">正在加载课程…</view>
+
+  <block wx:else>
+    <view class="card">
+      <view class="card-title">{{isNew ? '添加课程' : '编辑课程'}}</view>
+
+      <view class="field">
+        <text class="field-label">课程名称</text>
+        <input
+          class="field-input"
+          placeholder="例如：高等数学"
+          placeholder-class="placeholder"
+          value="{{name}}"
+          data-field="name"
+          bindinput="onInput"
+        />
+      </view>
+
+      <view class="field">
+        <text class="field-label">任课教师</text>
+        <input
+          class="field-input"
+          placeholder="选填"
+          placeholder-class="placeholder"
+          value="{{teacher}}"
+          data-field="teacher"
+          bindinput="onInput"
+        />
+      </view>
+
+      <view class="field">
+        <text class="field-label">上课地点</text>
+        <input
+          class="field-input"
+          placeholder="例如：教三楼201"
+          placeholder-class="placeholder"
+          value="{{location}}"
+          data-field="location"
+          bindinput="onInput"
+        />
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">上课时间</view>
+
+      <view class="field">
+        <text class="field-label">星期</text>
+        <picker mode="selector" range="{{weekdayRange}}" value="{{weekdayIndex}}" bindchange="onWeekdayChange">
+          <view class="field-value">{{weekdayRange[weekdayIndex]}} ›</view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <text class="field-label">开始节次</text>
+        <picker mode="selector" range="{{sectionOptions}}" value="{{startIndex}}" bindchange="onStartChange">
+          <view class="field-value">{{sectionOptions[startIndex]}} ›</view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <text class="field-label">结束节次</text>
+        <picker mode="selector" range="{{sectionOptions}}" value="{{endIndex}}" bindchange="onEndChange">
+          <view class="field-value">{{sectionOptions[endIndex]}} ›</view>
+        </picker>
+      </view>
+
+      <view class="time-preview">本节次时间：{{timeText}}</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">周次范围</view>
+
+      <view class="field">
+        <text class="field-label">开始周</text>
+        <picker mode="selector" range="{{weekOptions}}" value="{{weekStartIndex}}" bindchange="onWeekStartChange">
+          <view class="field-value">{{weekOptions[weekStartIndex]}} ›</view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <text class="field-label">结束周</text>
+        <picker mode="selector" range="{{weekOptions}}" value="{{weekEndIndex}}" bindchange="onWeekEndChange">
+          <view class="field-value">{{weekOptions[weekEndIndex]}} ›</view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <text class="field-label">单双周</text>
+        <picker mode="selector" range="{{weekTypeRange}}" value="{{weekTypeIndex}}" bindchange="onWeekTypeChange">
+          <view class="field-value">{{weekTypeRange[weekTypeIndex]}} ›</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">备注与颜色</view>
+
+      <view class="field">
+        <text class="field-label">备注</text>
+        <input
+          class="field-input"
+          placeholder="选填，例如考试信息"
+          placeholder-class="placeholder"
+          value="{{note}}"
+          data-field="note"
+          bindinput="onInput"
+        />
+      </view>
+
+      <view class="color-row">
+        <view
+          wx:for="{{colors}}"
+          wx:key="index"
+          class="color-dot {{colorIndex === index ? 'is-on' : ''}}"
+          style="background:{{item}}"
+          data-index="{{index}}"
+          bindtap="onColorPick"
+        ></view>
+      </view>
+    </view>
+
+    <view class="actions">
+      <view class="btn btn-primary" bindtap="onSave">保存课程</view>
+      <view wx:if="{{!isNew}}" class="btn btn-danger" bindtap="onDelete">删除课程</view>
+    </view>
+  </block>
+</view>
