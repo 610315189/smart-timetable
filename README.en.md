@@ -1,36 +1,58 @@
-# smart-timetable
+# Smart Timetable · smart-timetable
 
-#### Description
-智能课表微信小程序，形成每天上课时间提醒，防止迟到，误课，根据课表了解哪个教室有空堂可以自习，有课表导入功能，支持课表批量导入，支持多种文件格式导入，智能识别文件中课表信息。
+A WeChat Mini Program for class reminders, free-classroom lookup and smart timetable import.
 
-#### Software Architecture
-Software architecture description
+## Features
 
-#### Installation
+- **Today** — daily class timeline with chime + vibration reminders before class starts
+- **Timetable** — weekly grid view with odd/even week support, tap a course to edit
+- **Free classrooms** — pick a weekday and section range to see which rooms are free
+- **Settings** — daily schedule, reminder toggles, sync courses to the phone calendar
+- **Import** — xlsx / xls / csv / txt / image / pasted text, local rule parser first, LLM fallback
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+## Tech stack
 
-#### Instructions
+- Native WeChat Mini Program (no npm build step; third-party libs are vendored as single files)
+- WorkBuddy Cloud Service (PostgreSQL + row level security)
+- SheetJS 0.18.5 full build for spreadsheet parsing
+- `packageImport` sub-package for the import flow to keep the main package small
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+## Quick start
 
-#### Contribution
+```bash
+git clone https://gitee.com/lu-mingbo/smart-timetable.git
+```
 
-1.  Fork the repository
-2.  Create Feat_xxx branch
-3.  Commit your code
-4.  Create Pull Request
+1. Open the project in WeChat DevTools (select the repo root)
+2. Fill in your own AppID in `project.config.json`
+3. Adjust `endpoint` / `publishableKey` in `utils/public-config.js` if you use your own cloud app
+4. Required tables: `courses`, `classrooms`, `profiles`, `import_records` — each with
+   `owner_id TEXT NOT NULL DEFAULT auth.uid()` and an RLS policy
 
+## Import pipeline
 
-#### Gitee Feature
+```text
+file → type sniffing → decode (UTF-8 → declared charset → GBK fallback)
+     → local rule parser  ├─ success → preview
+                          └─ failure → LLM (JSON output) → preview
+                                              ↓
+                                    confirm → bulk insert into courses
+```
 
-1.  You can use Readme\_XXX.md to support different languages, such as Readme\_en.md, Readme\_zh.md
-2.  Gitee blog [blog.gitee.com](https://blog.gitee.com)
-3.  Explore open source project [https://gitee.com/explore](https://gitee.com/explore)
-4.  The most valuable open source project [GVP](https://gitee.com/gvp)
-5.  The manual of Gitee [https://gitee.com/help](https://gitee.com/help)
-6.  The most popular members  [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+The local parser handles the common academic grid: weekdays in the header row, sections in the
+left column, cells formatted as `course◇weeks(sections)◇room◇teacher`. It is a pure function and
+never calls the network.
+
+## Development notes
+
+1. Do not introduce npm dependencies — there is no "build npm" step in this project.
+2. Respect sub-package boundaries: the main package must not require sub-package files.
+3. `utils/timetable.js` must re-export all constants from `defaults.js`; a missing export makes
+   pages throw `undefined[0]`, which surfaces misleadingly as "import failed".
+4. Keep the local-parser-first order; never swap it for LLM-first.
+5. Run the regression scripts in `../tools/` (`audit-exports.js`, `sim-pages.js`, `sim-import.js`,
+   `verify-structure.py`) before committing.
+
+## License
+
+MIT
