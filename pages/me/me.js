@@ -357,6 +357,6 @@ Page({
   },
 
   copyIcp() {
-    wx.setClipboardData({ data: '蒙ICP备2026013078号-1X', fail() {} })
+    wx.setClipboardData({ data: '蒙ICP备2026013078号', fail() {} })
   },
 })
