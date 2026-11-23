@@ -151,3 +151,10 @@
 .signout {
   margin: 8rpx 0 40rpx;
 }
+
+.icp {
+  text-align: center;
+  font-size: 22rpx;
+  color: #9aa4b6;
+  padding: 4rpx 0 20rpx;
+}

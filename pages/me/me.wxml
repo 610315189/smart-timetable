@@ -126,5 +126,7 @@
     <view class="hint no-margin">智能课表 · 上课提醒、空教室查询与课表智能导入。课表数据保存在你自己的账号下，其他人无法查看。</view>
   </view>
 
+  <view class="icp" bindtap="copyIcp">蒙ICP备2026013078号-1X</view>
+
   <view class="btn btn-ghost signout" bindtap="onSignOut">退出登录</view>
 </view>

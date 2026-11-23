@@ -355,4 +355,8 @@ Page({
   goTimetable() {
     wx.switchTab({ url: '/pages/timetable/timetable' })
   },
+
+  copyIcp() {
+    wx.setClipboardData({ data: '蒙ICP备2026013078号-1X', fail() {} })
+  },
 })
